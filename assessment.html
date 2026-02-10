@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Assessment | Ashton Wing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <script>
+    tailwind = {
+      theme: { extend: { colors: { primary: '#22d3ee' } } }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<section class="max-w-3xl mx-auto px-6 py-16">
+  <h1 class="text-3xl font-bold text-white mb-10 text-center">
+    Client Assessment
+  </h1>
+
+  <form id="assessmentForm" class="space-y-6">
+
+    <input name="name" placeholder="Full Name" class="input">
+    <input name="age" type="number" placeholder="Age" class="input">
+
+    <select name="gender" class="input">
+      <option value="">Gender</option>
+      <option>Male</option>
+      <option>Female</option>
+    </select>
+
+    <input name="height" placeholder="Height (cm)" class="input">
+    <input name="weight" placeholder="Weight (kg)" class="input">
+
+    <select name="occupation" id="occupation" class="input">
+      <option value="">Occupation</option>
+      <option>Student</option>
+      <option>Working</option>
+      <option>Business</option>
+      <option>Other</option>
+    </select>
+
+    <input
+      name="occupation_other"
+      id="occupation_other"
+      placeholder="Specify occupation"
+      class="input hidden"
+    >
+
+    <select name="goal" class="input">
+      <option value="">Goal</option>
+      <option>Weight Loss</option>
+      <option>Weight Gain</option>
+      <option>Body Recomposition</option>
+    </select>
+
+    <input name="steps" placeholder="Average steps per day" class="input">
+    <input name="gym_frequency" placeholder="Gym sessions per week" class="input">
+    <input name="injury" placeholder="Injury (if any)" class="input">
+    <input name="medical" placeholder="Medical conditions (if any)" class="input">
+    <input name="whatsapp" placeholder="WhatsApp Number" class="input">
+
+    <select name="diet" class="input">
+      <option value="">Diet Preference</option>
+      <option>Veg</option>
+      <option>Non-Veg</option>
+      <option>Eggetarian</option>
+    </select>
+
+    <input name="budget" placeholder="Monthly diet budget (₹)" class="input">
+
+    <select name="training_place" class="input">
+      <option value="">Preferred training place</option>
+      <option>Gym</option>
+      <option>Home Workout</option>
+    </select>
+
+    <button class="btn-primary w-full mt-8">
+      Submit Assessment
+    </button>
+
+  </form>
+</section>
+
+<script>
+  const occupation = document.getElementById("occupation");
+  const otherBox = document.getElementById("occupation_other");
+
+  occupation.addEventListener("change", () => {
+    otherBox.classList.toggle("hidden", occupation.value !== "Other");
+  });
+</script>
+
+<script src="js/form.js"></script>
+</body>
+</html>
